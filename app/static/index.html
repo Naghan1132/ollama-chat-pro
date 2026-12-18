@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Interface privée pour discuter avec vos modèles IA locaux via Ollama.">
+  <title>NOVA — Local AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="NOVA accueil">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>NOVA<span class="brand-light">/AI</span></span>
+      </a>
+      <button class="new-chat" id="new-chat"><span class="plus">＋</span> Nouvelle conversation</button>
+      <div class="sidebar-section">
+        <div class="section-label">ESPACE DE TRAVAIL</div>
+        <div class="nav-item active"><span class="nav-icon">◈</span> Assistant</div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <div class="connection-top"><span class="status-dot" id="status-dot"></span><span id="connection-label">Connexion à Ollama…</span></div>
+          <div class="connection-sub">Traitement 100 % local</div>
+        </div>
+        <div class="sidebar-footer"><span class="local-lock">▣</span> Vos conversations restent sur cette machine.</div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Ouvrir le menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Assistant</strong></div>
+        <div class="topbar-right"><span class="local-badge"><i></i> LOCAL ENVIRONMENT</span><button class="settings-toggle" id="settings-toggle" aria-label="Réglages">⚙</button></div>
+      </header>
+
+      <section class="chat-layout">
+        <div class="chat-column">
+          <div class="chat-content" id="chat-content">
+            <div class="welcome" id="welcome">
+              <div class="welcome-orb"><div class="orb-core"></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div></div>
+              <div class="eyebrow"><span></span> YOUR PRIVATE AI WORKSPACE</div>
+              <h1>Une idée en tête ?<br><span>Commençons.</span></h1>
+              <p class="welcome-copy">Un espace de réflexion propulsé par vos modèles locaux.<br>Privé, rapide et entièrement sous votre contrôle.</p>
+              <div class="suggestions">
+                <button class="suggestion" data-prompt="Explique-moi un concept technique complexe avec un exemple concret."><span>✳</span><b>Apprendre</b><small>Comprendre un sujet complexe</small><i>↗</i></button>
+                <button class="suggestion" data-prompt="Aide-moi à structurer et améliorer ce projet : "><span>⌘</span><b>Développer</b><small>Concevoir une solution technique</small><i>↗</i></button>
+                <button class="suggestion" data-prompt="Aide-moi à analyser ces données et à en tirer des conclusions : "><span>⌁</span><b>Analyser</b><small>Explorer des données et des idées</small><i>↗</i></button>
+              </div>
+            </div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+          </div>
+
+          <div class="composer-wrap">
+            <form class="composer" id="chat-form">
+              <textarea id="prompt" rows="1" placeholder="Posez votre question à NOVA…" aria-label="Votre message" required></textarea>
+              <div class="composer-bottom">
+                <div class="composer-hint"><span>↵</span> Entrée pour envoyer <span class="hint-divider">·</span> Maj + Entrée pour une nouvelle ligne</div>
+                <div class="composer-actions"><span class="model-mini" id="model-mini">Aucun modèle</span><button class="send-button" id="send-button" type="submit" aria-label="Envoyer">↑</button><button class="send-button stop-button hidden" id="stop-button" type="button" aria-label="Arrêter">■</button></div>
+              </div>
+            </form>
+            <div class="disclaimer">NOVA peut faire des erreurs. Vérifiez les informations importantes.</div>
+          </div>
+        </div>
+
+        <aside class="settings-panel" id="settings-panel">
+          <div class="settings-heading"><div><span class="eyebrow">CONFIGURATION</span><h2>Paramètres</h2></div><button id="close-settings" aria-label="Fermer">×</button></div>
+          <label class="field-label" for="model-select">Modèle actif</label>
+          <select id="model-select"><option>Chargement…</option></select>
+          <div class="model-note"><span class="status-dot"></span> Modèles détectés depuis Ollama</div>
+          <div class="setting-divider"></div>
+          <div class="field-row"><label class="field-label" for="temperature">Température</label><output id="temperature-value">0.7</output></div>
+          <input id="temperature" class="range" type="range" min="0" max="1.5" step="0.1" value="0.7">
+          <div class="range-labels"><span>Précis</span><span>Créatif</span></div>
+          <div class="setting-divider"></div>
+          <label class="field-label" for="system-prompt">Consigne système</label>
+          <textarea id="system-prompt" class="system-prompt" rows="7">Tu es un assistant utile, précis et pédagogue. Réponds en français sauf demande contraire.</textarea>
+          <p class="field-help">Définissez le rôle, le ton et les règles de votre assistant.</p>
+          <div class="settings-foot"><span class="shield">◈</span> Les données ne quittent pas votre environnement local.</div>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
